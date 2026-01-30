@@ -37,19 +37,19 @@ export const SCRIPPS_LAB: MapData = {
   height: 18,
   tiles,
   warps: [
-    // Exit south to La Jolla Shores
+    // Exit south to La Jolla Shores (within san-diego-outdoor combined map)
     {
       x: 9,
       y: 17,
-      targetMap: 'la-jolla-shores',
-      targetX: 10,
+      targetMap: 'san-diego-outdoor',
+      targetX: 30,
       targetY: 1
     },
     {
       x: 10,
       y: 17,
-      targetMap: 'la-jolla-shores',
-      targetX: 11,
+      targetMap: 'san-diego-outdoor',
+      targetX: 31,
       targetY: 1
     }
   ],

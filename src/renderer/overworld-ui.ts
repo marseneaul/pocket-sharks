@@ -23,6 +23,35 @@ export async function ensureAtlasLoaded(): Promise<void> {
   }
 }
 
+// Name zone tracking for large scrollable maps
+let currentNameZoneId: number = -1;  // Current zone ID (-1 = uninitialized)
+let nameZoneBannerTimer: number = 0; // ms remaining for banner display
+const NAME_ZONE_BANNER_DURATION = 2500; // Total banner display time in ms
+const NAME_ZONE_FADE_DURATION = 500;    // Fade-out duration in ms
+
+function getMapNameAtPosition(map: MapData, x: number, y: number): string {
+  if (map.nameZones && map.nameZoneMap) {
+    const zoneId = map.nameZoneMap[y]?.[x] ?? 0;
+    if (zoneId > 0) {
+      const zone = map.nameZones.find(z => z.id === zoneId);
+      if (zone) return zone.name;
+    }
+  }
+  return map.name;
+}
+
+export function updateNameZoneTimer(deltaTime: number): void {
+  if (nameZoneBannerTimer > 0) {
+    nameZoneBannerTimer -= deltaTime;
+    if (nameZoneBannerTimer < 0) nameZoneBannerTimer = 0;
+  }
+}
+
+export function resetNameZone(): void {
+  currentNameZoneId = -1;
+  nameZoneBannerTimer = 0;
+}
+
 // Sprite entity for sorting
 interface SpriteEntity {
   type: 'player' | 'npc';
@@ -89,8 +118,28 @@ export function renderOverworld(): void {
     }
   }
 
-  // Draw map name (briefly when entering)
-  renderMapName(map.name);
+  // Check for name zone transitions (large scrollable maps)
+  if (map.nameZones && map.nameZoneMap) {
+    const zoneId = map.nameZoneMap[player.y]?.[player.x] ?? 0;
+    if (zoneId !== currentNameZoneId) {
+      currentNameZoneId = zoneId;
+      if (zoneId > 0) {
+        nameZoneBannerTimer = NAME_ZONE_BANNER_DURATION;
+      }
+    }
+  }
+
+  // Draw map name (zone-aware with fade)
+  const displayName = getMapNameAtPosition(map, player.x, player.y);
+  if (nameZoneBannerTimer > 0) {
+    const alpha = nameZoneBannerTimer < NAME_ZONE_FADE_DURATION
+      ? nameZoneBannerTimer / NAME_ZONE_FADE_DURATION
+      : 1.0;
+    renderMapName(displayName, alpha);
+  } else if (!map.nameZones) {
+    // Non-zone maps always show name
+    renderMapName(displayName);
+  }
 }
 
 function renderTiles(map: MapData, cameraX: number, cameraY: number, paletteColors: readonly [string, string, string, string]): void {
@@ -158,7 +207,7 @@ function renderPlayer(player: PlayerState, cameraX: number, cameraY: number): vo
   drawPlayer(screenX - 4, screenY - 8, player.facing, frame, player.isSwimming);
 }
 
-function renderMapName(name: string): void {
+function renderMapName(name: string, alpha: number = 1.0): void {
   const ctx = getContext();
   const displayName = name.toUpperCase();
 
@@ -172,6 +221,10 @@ function renderMapName(name: string): void {
   const boxX = Math.floor((SCREEN_WIDTH - boxWidth) / 2);
   const textX = boxX + 4;
 
+  // Apply alpha for fade effect
+  ctx.save();
+  ctx.globalAlpha = alpha;
+
   // Draw background box
   ctx.fillStyle = DMG_PALETTE.WHITE;
   ctx.fillRect(boxX, 0, boxWidth, 12);
@@ -182,4 +235,6 @@ function renderMapName(name: string): void {
 
   // Draw text
   drawText(truncated, textX, 2);
+
+  ctx.restore();
 }

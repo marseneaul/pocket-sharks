@@ -46,7 +46,7 @@ import {
 } from './storage.ts';
 
 const SAVE_KEY = 'pocket-sharks-save';
-const SAVE_VERSION = 4;
+const SAVE_VERSION = 5;
 
 // Serialized creature format (stores IDs instead of objects)
 interface SerializedCreature {
@@ -335,8 +335,23 @@ function migrateSave(saveData: SaveData): void {
     saveData.version = 4;
   }
 
-  // Future migrations can be added here
-  // if (saveData.version === 4) { ... }
+  // v4 -> v5: Combine San Diego outdoor maps into single scrollable map
+  if (saveData.version === 4) {
+    console.log('Migrating v4 save: Combining San Diego outdoor maps');
+    const migrations: Record<string, { mapId: string; offsetX: number; offsetY: number }> = {
+      'la-jolla-shores':     { mapId: 'san-diego-outdoor', offsetX: 20, offsetY: 0 },
+      'la-jolla-tide-pools': { mapId: 'san-diego-outdoor', offsetX: 0,  offsetY: 0 },
+      'kelp-forest-route':   { mapId: 'san-diego-outdoor', offsetX: 20, offsetY: 18 },
+      'san-diego-bay':       { mapId: 'san-diego-outdoor', offsetX: 20, offsetY: 36 },
+    };
+    const m = migrations[saveData.currentMapId];
+    if (m) {
+      saveData.currentMapId = m.mapId;
+      saveData.player.x += m.offsetX;
+      saveData.player.y += m.offsetY;
+    }
+    saveData.version = 5;
+  }
 }
 
 // Main save function

@@ -37,20 +37,20 @@ export const RAYS_GYM: MapData = {
   height: 18,
   tiles,
   warps: [
-    // West entrance from San Diego Bay
+    // West entrance from San Diego Bay (within san-diego-outdoor combined map)
     {
       x: 0,
       y: 9,
-      targetMap: 'san-diego-bay',
-      targetX: 18,
-      targetY: 10
+      targetMap: 'san-diego-outdoor',
+      targetX: 38,
+      targetY: 46
     },
     {
       x: 0,
       y: 10,
-      targetMap: 'san-diego-bay',
-      targetX: 18,
-      targetY: 11
+      targetMap: 'san-diego-outdoor',
+      targetX: 38,
+      targetY: 47
     }
   ],
   npcs: [

@@ -11,6 +11,19 @@ export interface WildEncounterResult {
   requiredFlag?: StoryFlagId;  // Story flag needed to catch this creature
 }
 
+// Resolve encounter table based on player position (for zone-based maps)
+export function getEncounterTableAtPosition(map: MapData, x: number, y: number): EncounterEntry[] {
+  if (map.encounterZones && map.encounterZoneMap) {
+    const zoneId = map.encounterZoneMap[y]?.[x] ?? 0;
+    if (zoneId > 0) {
+      const zone = map.encounterZones.find(z => z.id === zoneId);
+      if (zone) return zone.encounterTable;
+    }
+    return [];  // Zone 0 = no encounters in zone system
+  }
+  return map.encounterTable;  // Fallback for maps without zones
+}
+
 // Check if a wild encounter should occur
 export function checkEncounter(encounterRate: number): boolean {
   return Math.random() * 100 < encounterRate;
@@ -93,10 +106,15 @@ export function generateWildCreature(
 export function tryEncounterWithFlag(
   map: MapData,
   encounterRate: number,
-  playerCerts: CertificationLevel[] = ['wading']
+  playerCerts: CertificationLevel[] = ['wading'],
+  playerX?: number,
+  playerY?: number
 ): WildEncounterResult | null {
   if (!checkEncounter(encounterRate)) return null;
-  return generateWildCreatureWithFlag(map.encounterTable, playerCerts);
+  const table = (playerX !== undefined && playerY !== undefined)
+    ? getEncounterTableAtPosition(map, playerX, playerY)
+    : map.encounterTable;
+  return generateWildCreatureWithFlag(table, playerCerts);
 }
 
 // Backwards-compatible wrapper

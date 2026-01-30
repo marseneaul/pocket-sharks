@@ -49,16 +49,13 @@ import {
   useRepelItem,
   getPlayerCertifications
 } from './engine/game-state.ts';
-import { generateFishingEncounter } from './data/encounters.ts';
+import { generateFishingEncounter, getEncounterTableAtPosition } from './data/encounters.ts';
 import { getCreature } from './data/creatures.ts';
 import { isCreature } from './types/index.ts';
 import { createCreatureInstance } from './engine/battle.ts';
 // San Diego Region maps (Region 1)
 import { SCRIPPS_LAB } from './data/maps/research-station.ts';
-import { LA_JOLLA_SHORES } from './data/maps/la-jolla-shores.ts';
-import { LA_JOLLA_TIDE_POOLS } from './data/maps/la-jolla-tide-pools.ts';
-import { KELP_FOREST_ROUTE } from './data/maps/kelp-forest-route.ts';
-import { SAN_DIEGO_BAY } from './data/maps/san-diego-bay.ts';
+import { SAN_DIEGO_OUTDOOR } from './data/maps/san-diego-outdoor.ts';
 import { RAYS_GYM } from './data/maps/rays-gym.ts';
 // Hawaii Region maps (Region 2)
 import { HAWAII_AIRPORT } from './data/maps/hawaii-airport.ts';
@@ -157,10 +154,7 @@ function init(): void {
 
   // Register San Diego Region maps (Region 1)
   registerMap(SCRIPPS_LAB);
-  registerMap(LA_JOLLA_SHORES);
-  registerMap(LA_JOLLA_TIDE_POOLS);
-  registerMap(KELP_FOREST_ROUTE);
-  registerMap(SAN_DIEGO_BAY);
+  registerMap(SAN_DIEGO_OUTDOOR);
   registerMap(RAYS_GYM);
   // Register Hawaii Region maps (Region 2)
   registerMap(HAWAII_AIRPORT);
@@ -533,8 +527,10 @@ function updateOverworldMode(deltaTime: number): void {
     } else if (result.type === 'fishing') {
       // Start fishing mini-game
       const map = getCurrentMap();
+      const player = getPlayer();
       const certs = getPlayerCertifications();
-      const creature = generateFishingEncounter(map.encounterTable, result.rodPower, certs);
+      const fishingTable = getEncounterTableAtPosition(map, player.x, player.y);
+      const creature = generateFishingEncounter(fishingTable, result.rodPower, certs);
       if (creature) {
         pendingFishingCreature = creature;
         initFishing();

@@ -130,6 +130,18 @@ export interface EncounterEntry {
 // Re-export Season type for convenience
 export type { Season, SeasonalConfig } from '../engine/seasons.ts';
 
+// Encounter zone - defines a named zone with its own encounter table
+export interface EncounterZone {
+  id: number;
+  encounterTable: EncounterEntry[];
+}
+
+// Map name zone - defines a named area within a larger map
+export interface MapNameZone {
+  id: number;
+  name: string;
+}
+
 // Ground egg - collectible egg found in overworld
 export interface GroundEgg {
   id: string;            // Unique ID for save/load tracking
@@ -155,6 +167,11 @@ export interface MapData {
   groundEggs?: GroundEgg[];    // Optional collectible eggs on the ground
   isOutdoor: boolean;          // Affects rendering style
   palette?: MapPaletteId;      // Color palette for this map (default: 'default')
+  // Zone system for large scrollable maps
+  encounterZones?: EncounterZone[];   // Zone definitions with encounter tables
+  encounterZoneMap?: number[][];      // Parallel to tiles[][], zone ID per tile (0 = no encounters)
+  nameZones?: MapNameZone[];          // Named area definitions
+  nameZoneMap?: number[][];           // Parallel to tiles[][], name zone ID per tile (0 = use map.name)
 }
 
 // Player state

@@ -1,10 +1,11 @@
 import type { Direction, MapData, PlayerState, Warp } from '../types/overworld.ts';
 import { getPlayer, getCurrentMap, setCurrentMap, getMap, healParty, startWildBattle, startTrainerBattle, startTransition, getPlayerCertifications, hasCertification, incrementStepCount, getGroundEggAt, collectGroundEgg, hasBattleableCreature, canAddToParty, isTrainerDefeated, isEggCollected, decrementRepel, repelBlocksEncounter, getBestRod, hasBadge, hasStoryFlag } from './game-state.ts';
-import { hasFishingEncounters, tryEncounterWithFlag } from '../data/encounters.ts';
+import { hasFishingEncounters, tryEncounterWithFlag, getEncounterTableAtPosition } from '../data/encounters.ts';
 import { getTileDef, canWalkOn, shouldSwim, getBlockedMessage } from '../data/tiles.ts';
 import { STORY_FLAGS } from '../data/story-flags.ts';
 import { initNPCStates, updateNPCs } from './npc-movement.ts';
 import { getEgg } from '../data/eggs.ts';
+import { resetNameZone, updateNameZoneTimer } from '../renderer/overworld-ui.ts';
 
 // Message to display when movement is blocked (certification required)
 let blockedMessage: string | null = null;
@@ -37,6 +38,9 @@ export function updateOverworld(deltaTime: number): void {
 
   // Update NPC movement
   updateNPCs(map, deltaTime);
+
+  // Update name zone banner timer
+  updateNameZoneTimer(deltaTime);
 
   // Update blocked message timer
   if (blockedMessageTimer > 0) {
@@ -150,7 +154,7 @@ function onTileLand(player: PlayerState): void {
 
   // Check for wild encounter (only if player has a creature that can battle)
   if (tileDef.encounter && tileDef.encounterRate > 0 && hasBattleableCreature()) {
-    const encounterResult = tryEncounterWithFlag(map, tileDef.encounterRate, getPlayerCertifications());
+    const encounterResult = tryEncounterWithFlag(map, tileDef.encounterRate, getPlayerCertifications(), player.x, player.y);
     if (encounterResult) {
       const { creature, requiredFlag } = encounterResult;
       // Check if repel blocks this encounter
@@ -182,6 +186,7 @@ function doWarp(warp: Warp): void {
   startTransition(() => {
     const player = getPlayer();
     setCurrentMap(targetMap);
+    resetNameZone();
 
     player.x = warp.targetX;
     player.y = warp.targetY;
@@ -392,7 +397,8 @@ function interactWithFacing(): NPCInteractionResult {
       const rod = getBestRod();
       if (rod && hasBattleableCreature()) {
         // Check if this map has fishing encounters for this rod
-        if (hasFishingEncounters(map.encounterTable, rod.rodPower)) {
+        const fishingTable = getEncounterTableAtPosition(map, player.x, player.y);
+        if (hasFishingEncounters(fishingTable, rod.rodPower)) {
           return { type: 'fishing', rodPower: rod.rodPower };
         }
       }
