@@ -122,6 +122,8 @@ import { TEST_BEACH } from './data/maps/test-beach.ts';
 import { TEXT_SPEED } from './constants.ts';
 import { initTileAtlas } from './renderer/tile-atlas.ts';
 import { loadPlayerSpriteSheet } from './renderer/tileset.ts';
+import { preloadCreatureSprites } from './renderer/sprites.ts';
+import { CREATURES } from './data/creatures.ts';
 
 let lastTime = 0;
 let typewriterTimer = 0;
@@ -146,6 +148,9 @@ function init(): void {
   loadPlayerSpriteSheet().then(() => {
     console.log('Player sprite sheet loaded');
   });
+
+  // Preload creature PNG sprites (async, falls back to text sprites if unavailable)
+  preloadCreatureSprites(Object.keys(CREATURES).map(Number));
 
   // Initialize game state
   initGameState();

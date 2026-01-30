@@ -1,4 +1,6 @@
 import type { CreatureSpecies } from '../types/index.ts';
+import { SpeciesId } from './species-id.ts';
+export { SpeciesId } from './species-id.ts';
 
 export const CREATURES: Record<number, CreatureSpecies> = {
   // === STARTER LINE 1: Fire (Blacktip Reef Shark evolution line) ===
@@ -21,7 +23,7 @@ export const CREATURES: Record<number, CreatureSpecies> = {
       { level: 13, moveId: 2 },  // Bite
       { level: 19, moveId: 61 }  // Fire Fang
     ],
-    evolvesTo: { speciesId: 2, level: 16 },
+    evolvesTo: { speciesId: SpeciesId.BLACKTIP_SHARK, level: 16 },
     description: 'A curious reef shark with distinctive black-tipped fins. Its metabolism runs hot, warming the water around it.'
   },
   2: {
@@ -45,7 +47,7 @@ export const CREATURES: Record<number, CreatureSpecies> = {
       { level: 28, moveId: 62 }, // Flame Burst
       { level: 34, moveId: 11 }  // Aqua Jet
     ],
-    evolvesTo: { speciesId: 3, level: 36 },
+    evolvesTo: { speciesId: SpeciesId.DUSKY_SHARK, level: 36 },
     description: 'Its black-tipped fins radiate heat. Known for its speed and agility when chasing prey through warm shallows.'
   },
   3: {
@@ -91,7 +93,7 @@ export const CREATURES: Record<number, CreatureSpecies> = {
       { level: 13, moveId: 2 },  // Bite
       { level: 19, moveId: 21 }  // Thrash
     ],
-    evolvesTo: { speciesId: 5, level: 16 },
+    evolvesTo: { speciesId: SpeciesId.OCEANIC_WHITETIP, level: 16 },
     description: 'A bold reef shark with white-tipped fins. Fearlessly approaches anything new, even creatures much larger than itself.'
   },
   5: {
@@ -115,7 +117,7 @@ export const CREATURES: Record<number, CreatureSpecies> = {
       { level: 28, moveId: 22 }, // Brick Break
       { level: 34, moveId: 11 }  // Aqua Jet
     ],
-    evolvesTo: { speciesId: 6, level: 36 },
+    evolvesTo: { speciesId: SpeciesId.BULL_SHARK, level: 36 },
     description: 'An aggressive reef hunter with white-tipped fins. Never backs down from a fight.'
   },
   6: {
@@ -161,7 +163,7 @@ export const CREATURES: Record<number, CreatureSpecies> = {
       { level: 13, moveId: 2 },  // Bite
       { level: 19, moveId: 71 }  // Iron Head
     ],
-    evolvesTo: { speciesId: 8, level: 16 },
+    evolvesTo: { speciesId: SpeciesId.GALAPAGOS_SHARK, level: 16 },
     description: 'A tough young shark with unusually hard skin. Its snout can crack open shellfish with ease.'
   },
   8: {
@@ -185,7 +187,7 @@ export const CREATURES: Record<number, CreatureSpecies> = {
       { level: 28, moveId: 72 }, // Steel Wing
       { level: 34, moveId: 11 }  // Aqua Jet
     ],
-    evolvesTo: { speciesId: 9, level: 36 },
+    evolvesTo: { speciesId: SpeciesId.SILVERTIP_SHARK, level: 36 },
     description: 'Its scales have hardened into armor plates. Patrols its reef territory with methodical precision.'
   },
   9: {
@@ -230,7 +232,7 @@ export const CREATURES: Record<number, CreatureSpecies> = {
       { level: 10, moveId: 3 },
       { level: 15, moveId: 41 }
     ],
-    evolvesTo: { speciesId: 11, level: 22 },
+    evolvesTo: { speciesId: SpeciesId.SCALLOPED_HAMMERHEAD, level: 22 },
     description: 'A small hammerhead species with a shovel-shaped head. Uses electroreception to find buried prey.'
   },
   11: {
@@ -315,7 +317,7 @@ export const CREATURES: Record<number, CreatureSpecies> = {
       { level: 7, moveId: 90 },  // Wing Attack
       { level: 14, moveId: 10 }
     ],
-    evolvesTo: { speciesId: 28, level: 25 },
+    evolvesTo: { speciesId: SpeciesId.SOUTHERN_STINGRAY, level: 25 },
     description: 'A small ray that glides along sandy bottoms. Its tail barb is still developing.'
   },
   15: {
@@ -336,7 +338,7 @@ export const CREATURES: Record<number, CreatureSpecies> = {
       { level: 9, moveId: 50 },  // Spark
       { level: 16, moveId: 2 }
     ],
-    evolvesTo: { speciesId: 31, level: 20 },
+    evolvesTo: { speciesId: SpeciesId.VELVET_LANTERNSHARK, level: 20 },
     description: 'A tiny deep-sea shark with bioluminescent photophores. Glows to camouflage against dim light above.'
   },
   16: {
@@ -419,7 +421,7 @@ export const CREATURES: Record<number, CreatureSpecies> = {
       { level: 10, moveId: 20 }, // Ram
       { level: 18, moveId: 91 }  // Aerial Ace
     ],
-    evolvesTo: { speciesId: 20, level: 28 },
+    evolvesTo: { speciesId: SpeciesId.THRESHER_SHARK, level: 28 },
     description: 'Famous for spinning through the air while hunting. Leaps and twists to catch schooling fish.'
   },
   20: {
@@ -486,7 +488,7 @@ export const CREATURES: Record<number, CreatureSpecies> = {
       { level: 10, moveId: 131 }, // Shadow Sneak
       { level: 18, moveId: 40 }
     ],
-    evolvesTo: { speciesId: 23, level: 35 },
+    evolvesTo: { speciesId: SpeciesId.GHOST_SHARK, level: 35 },
     description: 'A chimaera with ghostly eyes that reflect light eerily. Drifts silently through deep waters.'
   },
   23: {
@@ -551,7 +553,7 @@ export const CREATURES: Record<number, CreatureSpecies> = {
       { level: 22, moveId: 72 },
       { level: 30, moveId: 73 }
     ],
-    evolvesTo: { speciesId: 40, level: 35 },
+    evolvesTo: { speciesId: SpeciesId.LARGETOOTH_SAWFISH, level: 35 },
     description: 'Its blade-like snout is lined with teeth. Slashes sideways through schools of fish.'
   },
   26: {
@@ -573,7 +575,7 @@ export const CREATURES: Record<number, CreatureSpecies> = {
       { level: 18, moveId: 90 },
       { level: 26, moveId: 52 }  // Thunderbolt
     ],
-    evolvesTo: { speciesId: 33, level: 30 },
+    evolvesTo: { speciesId: SpeciesId.MARBLED_ELECTRIC_RAY, level: 30 },
     description: 'Can generate powerful electric shocks to stun prey. Buries itself in sand to ambush victims.'
   },
   27: {
@@ -687,7 +689,7 @@ export const CREATURES: Record<number, CreatureSpecies> = {
       { level: 24, moveId: 52 },  // Thunderbolt
       { level: 32, moveId: 31 }
     ],
-    evolvesTo: { speciesId: 32, level: 36 },
+    evolvesTo: { speciesId: SpeciesId.GIANT_LANTERNSHARK, level: 36 },
     description: 'Its velvet-black skin is dotted with brilliant photophores. Hunts in the twilight zone.'
   },
   32: {
@@ -1014,7 +1016,7 @@ export const CREATURES: Record<number, CreatureSpecies> = {
       { level: 14, moveId: 11 }, // Aqua Jet
       { level: 20, moveId: 80 }  // Sand Attack
     ],
-    evolvesTo: { speciesId: 46, level: 22 },
+    evolvesTo: { speciesId: SpeciesId.LEOPARD_SHARK, level: 22 },
     description: 'A slender shark that hunts crabs and small fish in sandy shallows. Named for its flat teeth used to crush shells.'
   },
   46: {
@@ -1109,7 +1111,7 @@ export const CREATURES: Record<number, CreatureSpecies> = {
       { level: 15, moveId: 81 }, // Mud Shot
       { level: 22, moveId: 2 }   // Bite
     ],
-    evolvesTo: { speciesId: 50, level: 25 },
+    evolvesTo: { speciesId: SpeciesId.GIANT_GUITARFISH, level: 25 },
     description: 'A ray-shark hybrid shaped like a guitar. Buries itself in sand with only its eyes exposed, waiting for prey.'
   },
   50: {
@@ -1132,7 +1134,7 @@ export const CREATURES: Record<number, CreatureSpecies> = {
       { level: 28, moveId: 71 },  // Iron Head
       { level: 35, moveId: 31 }   // Crunch
     ],
-    evolvesTo: { speciesId: 51, level: 40 },
+    evolvesTo: { speciesId: SpeciesId.BOWMOUTH_GUITARFISH, level: 40 },
     description: 'A larger guitarfish that patrols sandy bottoms. Its powerful tail helps it excavate buried mollusks.'
   },
   51: {
@@ -1178,7 +1180,7 @@ export const CREATURES: Record<number, CreatureSpecies> = {
       { level: 7, moveId: 3 },   // Tail Whip
       { level: 12, moveId: 120 } // Fairy Wind
     ],
-    evolvesTo: { speciesId: 53, level: 18 },
+    evolvesTo: { speciesId: SpeciesId.SMOOTH_BUTTERFLY_RAY, level: 18 },
     description: 'A small ray that flutters gracefully through the water. Its wing-like pectoral fins give it its name.'
   },
   53: {
@@ -1201,7 +1203,7 @@ export const CREATURES: Record<number, CreatureSpecies> = {
       { level: 22, moveId: 91 },  // Aerial Ace
       { level: 28, moveId: 10 }   // Water Gun
     ],
-    evolvesTo: { speciesId: 54, level: 32 },
+    evolvesTo: { speciesId: SpeciesId.SPINY_BUTTERFLY_RAY, level: 32 },
     description: 'Its smooth skin helps it glide effortlessly. Can briefly leap from the water when startled.'
   },
   54: {
@@ -1350,7 +1352,7 @@ export const CREATURES: Record<number, CreatureSpecies> = {
       { level: 30, moveId: 91 }, // Aerial Ace
       { level: 36, moveId: 62 }  // Flame Burst
     ],
-    evolvesTo: { speciesId: 60, level: 40 },
+    evolvesTo: { speciesId: SpeciesId.LONGFIN_MAKO, level: 40 },
     description: 'The fastest shark alive, reaching 45 mph. Its warm blood lets it hunt in cold waters where prey least expects it.'
   },
   60: {
@@ -1624,7 +1626,7 @@ export const CREATURES: Record<number, CreatureSpecies> = {
       { level: 36, moveId: 2 },  // Bite
       { level: 44, moveId: 22 }  // Brick Break
     ],
-    evolvesTo: { speciesId: 71, level: 38 },
+    evolvesTo: { speciesId: SpeciesId.BIGEYE_THRESHER, level: 38 },
     description: 'Uses its scythe-like tail to stun fish. Can leap completely out of the water when hunting.'
   },
 
@@ -1903,7 +1905,7 @@ export const CREATURES: Record<number, CreatureSpecies> = {
       spDefense: 55,
       speed: 80
     },
-    evolvesTo: { speciesId: 82, level: 32 },
+    evolvesTo: { speciesId: SpeciesId.SALMON_SHARK, level: 32 },
     learnableMoves: [
       { level: 1, moveId: 1 },   // Tackle
       { level: 1, moveId: 60 },  // Ice Shard
@@ -1956,7 +1958,7 @@ export const CREATURES: Record<number, CreatureSpecies> = {
       spDefense: 50,
       speed: 55
     },
-    evolvesTo: { speciesId: 90, level: 36 },
+    evolvesTo: { speciesId: SpeciesId.LONGNOSE_SPURDOG, level: 36 },
     learnableMoves: [
       { level: 1, moveId: 1 },   // Tackle
       { level: 1, moveId: 80 },  // Poison Sting
@@ -1983,7 +1985,7 @@ export const CREATURES: Record<number, CreatureSpecies> = {
       spDefense: 65,
       speed: 30
     },
-    evolvesTo: { speciesId: 85, level: 40 },
+    evolvesTo: { speciesId: SpeciesId.PACIFIC_SLEEPER_SHARK, level: 40 },
     learnableMoves: [
       { level: 1, moveId: 1 },   // Tackle
       { level: 1, moveId: 60 },  // Ice Shard
@@ -2118,7 +2120,7 @@ export const CREATURES: Record<number, CreatureSpecies> = {
       spDefense: 40,
       speed: 45
     },
-    evolvesTo: { speciesId: 83, level: 20 },
+    evolvesTo: { speciesId: SpeciesId.SPINY_DOGFISH, level: 20 },
     learnableMoves: [
       { level: 1, moveId: 1 },   // Tackle
       { level: 1, moveId: 80 },  // Poison Sting
@@ -2170,7 +2172,7 @@ export const CREATURES: Record<number, CreatureSpecies> = {
       spDefense: 45,
       speed: 40
     },
-    evolvesTo: { speciesId: 92, level: 28 },
+    evolvesTo: { speciesId: SpeciesId.NURSEHOUND, level: 28 },
     learnableMoves: [
       { level: 1, moveId: 1 },   // Tackle
       { level: 1, moveId: 3 },   // Tail Whip
@@ -2222,7 +2224,7 @@ export const CREATURES: Record<number, CreatureSpecies> = {
       spDefense: 60,
       speed: 40
     },
-    evolvesTo: { speciesId: 94, level: 32 },
+    evolvesTo: { speciesId: SpeciesId.THORNBACK_SKATE, level: 32 },
     learnableMoves: [
       { level: 1, moveId: 1 },   // Tackle
       { level: 1, moveId: 3 },   // Tail Whip
@@ -2825,6 +2827,6 @@ export function getCreature(id: number): CreatureSpecies | undefined {
   return CREATURES[id];
 }
 
-export function getStarterIds(): [number, number, number] {
-  return [1, 4, 7]; // Reefnip, Blackfin, Greyshade
+export function getStarterIds(): [SpeciesId, SpeciesId, SpeciesId] {
+  return [SpeciesId.BLACKTIP_REEF_SHARK, SpeciesId.WHITETIP_REEF_SHARK, SpeciesId.GREY_REEF_SHARK];
 }

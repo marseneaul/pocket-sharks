@@ -15682,6 +15682,38 @@ function parseSprite(lines: string[]): SpriteData {
 
 const spriteCache: Map<string, SpriteData> = new Map();
 
+// PNG sprite loading system
+const pngSpriteCache: Map<string, HTMLImageElement> = new Map();
+const pngSpriteAttempted: Set<string> = new Set();
+
+function getPngSpriteKey(creatureId: number, isFront: boolean): string {
+  return `${creatureId}-${isFront ? 'front' : 'back'}`;
+}
+
+function loadCreatureSprite(creatureId: number, isFront: boolean): void {
+  const key = getPngSpriteKey(creatureId, isFront);
+  if (pngSpriteCache.has(key) || pngSpriteAttempted.has(key)) return;
+
+  pngSpriteAttempted.add(key);
+
+  const img = new Image();
+  img.onload = () => {
+    pngSpriteCache.set(key, img);
+  };
+  img.onerror = () => {
+    // Silently fail - text sprite fallback will be used
+  };
+  img.src = `/assets/sprites/${key}.png`;
+}
+
+/** Preload all creature PNG sprites. Call at init to avoid first-frame text flash. */
+export function preloadCreatureSprites(creatureIds: number[]): void {
+  for (const id of creatureIds) {
+    loadCreatureSprite(id, true);
+    loadCreatureSprite(id, false);
+  }
+}
+
 export function getSprite(creatureId: number, isFront: boolean): SpriteData {
   const key = `${creatureId}-${isFront ? 'front' : 'back'}`;
 
@@ -15853,6 +15885,24 @@ export function getCreaturePalette(creatureId: number): number {
 }
 
 export function drawCreatureSprite(creatureId: number, x: number, y: number, isFront: boolean): void {
+  const key = getPngSpriteKey(creatureId, isFront);
+
+  // Check for cached PNG sprite
+  const pngImg = pngSpriteCache.get(key);
+  if (pngImg) {
+    const ctx = getContext();
+    ctx.imageSmoothingEnabled = false;
+    // Offset to align with text sprite positions (text sprites have transparent padding)
+    ctx.drawImage(pngImg, Math.floor(x - 4), Math.floor(y - 4), 64, 64);
+    return;
+  }
+
+  // Kick off async load if not yet attempted
+  if (!pngSpriteAttempted.has(key)) {
+    loadCreatureSprite(creatureId, isFront);
+  }
+
+  // Fall back to text-based sprite
   const sprite = getSprite(creatureId, isFront);
   const palette = getCreaturePalette(creatureId);
   drawSprite(sprite, x, y, false, palette);
