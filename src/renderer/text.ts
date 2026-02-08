@@ -114,7 +114,7 @@ export function drawTextRightAligned(text: string, x: number, width: number, y: 
 
 // Typewriter state for animated text
 interface TypewriterState {
-  text: string;
+  wrappedText: string;  // Pre-wrapped text with \n for line breaks
   x: number;
   y: number;
   maxWidth: number;
@@ -124,9 +124,34 @@ interface TypewriterState {
 
 let typewriter: TypewriterState | null = null;
 
+// Helper to wrap text, replacing spaces with newlines where needed
+function wrapTextForTypewriter(text: string, maxWidth: number): string {
+  const words = text.split(' ');
+  const lines: string[] = [];
+  let currentLine = '';
+
+  for (const word of words) {
+    const testLine = currentLine ? `${currentLine} ${word}` : word;
+    const testWidth = measureText(testLine);
+
+    if (testWidth > maxWidth && currentLine) {
+      lines.push(currentLine);
+      currentLine = word;
+    } else {
+      currentLine = testLine;
+    }
+  }
+
+  if (currentLine) {
+    lines.push(currentLine);
+  }
+
+  return lines.join('\n');
+}
+
 export function startTypewriter(text: string, x: number, y: number, maxWidth: number): void {
   typewriter = {
-    text,
+    wrappedText: wrapTextForTypewriter(text, maxWidth),
     x,
     y,
     maxWidth,
@@ -138,7 +163,7 @@ export function startTypewriter(text: string, x: number, y: number, maxWidth: nu
 export function advanceTypewriter(): void {
   if (typewriter && !typewriter.complete) {
     typewriter.currentIndex++;
-    if (typewriter.currentIndex >= typewriter.text.length) {
+    if (typewriter.currentIndex >= typewriter.wrappedText.length) {
       typewriter.complete = true;
     }
   }
@@ -146,7 +171,7 @@ export function advanceTypewriter(): void {
 
 export function completeTypewriter(): void {
   if (typewriter) {
-    typewriter.currentIndex = typewriter.text.length;
+    typewriter.currentIndex = typewriter.wrappedText.length;
     typewriter.complete = true;
   }
 }
@@ -158,24 +183,12 @@ export function isTypewriterComplete(): boolean {
 export function drawTypewriter(): void {
   if (!typewriter) return;
 
-  const visibleText = typewriter.text.substring(0, typewriter.currentIndex);
-  const words = visibleText.split(' ');
-
-  let cursorX = typewriter.x;
-  let cursorY = typewriter.y;
+  const visibleText = typewriter.wrappedText.substring(0, typewriter.currentIndex);
+  const lines = visibleText.split('\n');
   const lineHeight = FONT_CHAR_HEIGHT + 2;
 
-  for (const word of words) {
-    const wordWidth = measureText(word + ' ');
-
-    // Word wrap
-    if (cursorX + wordWidth > typewriter.x + typewriter.maxWidth && cursorX !== typewriter.x) {
-      cursorX = typewriter.x;
-      cursorY += lineHeight;
-    }
-
-    drawText(word + ' ', cursorX, cursorY);
-    cursorX += wordWidth;
+  for (let i = 0; i < lines.length; i++) {
+    drawText(lines[i], typewriter.x, typewriter.y + (i * lineHeight));
   }
 }
 
